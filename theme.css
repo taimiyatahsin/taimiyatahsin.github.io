@@ -440,15 +440,6 @@ body {
 .window-top span:nth-child(1) { background: #ed82ad; }
 .window-top span:nth-child(2) { background: #e8c47c; }
 .window-top span:nth-child(3) { background: #8fbd9b; }
-.window-top::after {
-  content: "TAIMIYA TAHSIN  /  CREATIVE SPACE";
-  margin-left: auto;
-  color: var(--text);
-  opacity: .75;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
 pre {
   padding: clamp(20px, 3vw, 30px);
   font-size: clamp(11px, 1.1vw, 13px);
