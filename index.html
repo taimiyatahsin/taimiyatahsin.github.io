@@ -142,33 +142,17 @@
                 </div>
             </div>
 
-            <!-- Code Card -->
+            <!-- Current study areas -->
             <div class="hero-card">
                 <div class="glow"></div>
-
                 <div class="code-window">
-                    <div class="window-top">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                    <div class="window-top"><span></span><span></span><span></span></div>
+                    <div class="study-card-content">
+                        <p class="pink">CURRENTLY STUDYING</p>
+                        <p><span class="green">01</span> Programming fundamentals</p>
+                        <p><span class="green">02</span> Python and C/C++</p>
+                        <p><span class="green">03</span> HTML, CSS and Git</p>
                     </div>
-
-                    <pre><code><span class="pink">const</span> TaimiyaTahsin = {
-
-    field:
-        <span class="green">"Computer Science"</span>,
-
-    interests: [
-        <span class="green">"Artificial Intelligence"</span>,
-        <span class="green">"Machine Learning"</span>,
-        <span class="green">"Research"</span>,
-        <span class="green">"Cybersecurity"</span>
-    ],
-
-    learning:
-        <span class="green">true</span>
-
-};</code></pre>
                 </div>
             </div>
         </section>
@@ -204,20 +188,10 @@
                 </div>
 
                 <div class="about-box">
-                    <div>
-                        <strong>AI</strong>
-                        <span>Enthusiast</span>
-                    </div>
-
-                    <div>
-                        <strong>Research</strong>
-                        <span>Interested</span>
-                    </div>
-
-                    <div>
-                        <strong>Security</strong>
-                        <span>Learning</span>
-                    </div>
+                    <div><strong>C / C++</strong><span>Coursework</span></div>
+                    <div><strong>Python</strong><span>Practice</span></div>
+                    <div><strong>HTML / CSS</strong><span>Projects</span></div>
+                </div>
                 </div>
             </div>
         </section>
@@ -284,88 +258,26 @@
             </p>
 
             <div class="interest-grid">
-
                 <div class="interest-card reveal">
                     <span>01</span>
-                    <h3>Artificial Intelligence</h3>
-                    <p>
-                        Understanding intelligent systems and
-                        how AI can solve real-world problems.
-                    </p>
+                    <h3>AI and Machine Learning</h3>
+                    <p>How software can identify patterns and make predictions from data.</p>
                 </div>
-
                 <div class="interest-card reveal">
                     <span>02</span>
-                    <h3>Machine Learning</h3>
-                    <p>
-                        Exploring how machines learn patterns
-                        from data and improve predictions.
-                    </p>
+                    <h3>Cybersecurity</h3>
+                    <p>How computer systems, accounts and data are protected.</p>
                 </div>
-
                 <div class="interest-card reveal">
                     <span>03</span>
-                    <h3>Cybersecurity</h3>
-                    <p>
-                        Learning about digital security,
-                        privacy and protecting computer systems.
-                    </p>
+                    <h3>Digital Forensics</h3>
+                    <p>How digital evidence is collected and examined.</p>
                 </div>
-
                 <div class="interest-card reveal">
                     <span>04</span>
-                    <h3>Digital Forensics</h3>
-                    <p>
-                        Exploring digital evidence, investigation
-                        methods and incident analysis.
-                    </p>
+                    <h3>Computer Networking</h3>
+                    <p>How devices communicate and exchange data.</p>
                 </div>
-
-                <div class="interest-card reveal">
-                    <span>05</span>
-                    <h3>Research</h3>
-                    <p>
-                        Reading research papers, asking questions
-                        and understanding scientific approaches.
-                    </p>
-                </div>
-
-                <div class="interest-card reveal">
-                    <span>06</span>
-                    <h3>Networking</h3>
-                    <p>
-                        Understanding computer networks,
-                        communication and network security.
-                    </p>
-                </div>
-
-                <div class="interest-card reveal">
-                    <span>07</span>
-                    <h3>Data Science</h3>
-                    <p>
-                        Exploring data, patterns and
-                        analytical thinking.
-                    </p>
-                </div>
-
-                <div class="interest-card reveal">
-                    <span>08</span>
-                    <h3>Human-Computer Interaction</h3>
-                    <p>
-                        Understanding how people interact
-                        with technology and digital interfaces.
-                    </p>
-                </div>
-
-                <div class="interest-card reveal">
-                    <span>09</span>
-                    <h3>Defensive Security</h3>
-                    <p>
-                        Learning about system protection,
-                        threat detection and security practices.
-                    </p>
-                </div>
-
             </div>
         </section>
 
@@ -443,15 +355,6 @@
         // Dynamic year
         document.getElementById("year").textContent =
             new Date().getFullYear();
-
-        // Typing animation
-        const words = [
-            "Computer Science Student"
-        ];
-
-        const typingText = document.getElementById("typing-text");
-        typingText.textContent = words[0];
-
         // Scroll reveal
         const revealElements =
             document.querySelectorAll(".reveal");
