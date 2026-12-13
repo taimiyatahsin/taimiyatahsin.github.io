@@ -968,3 +968,20 @@ footer {
     .contact-links a img,
     .contact-links a .contact-icon { width: 20px; height: 20px; flex-basis: 20px; }
 }
+
+
+/* Current study panel */
+.study-card-content {
+    padding: 30px;
+    color: #d6cbd7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.study-card-content p {
+    margin: 0 0 12px;
+}
+
+.study-card-content p:last-child {
+    margin-bottom: 0;
+}
