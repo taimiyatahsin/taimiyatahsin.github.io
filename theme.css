@@ -1,4 +1,4 @@
-/* Refined portfolio system — deep ink, quiet blue and editorial spacing. */
+/* Refined portfolio system — deep ink, soft pink accents and editorial spacing. */
 :root {
   color-scheme: dark;
   --bg: #090f1d;
@@ -9,9 +9,9 @@
   --muted: #a7b6ce;
   --subtle: #7185a4;
   --border: rgba(147, 174, 213, .16);
-  --accent: #76a9f5;
-  --accent-bright: #a9cbff;
-  --accent-deep: #3e75c5;
+  --accent: #F472B6;
+  --accent-bright: #FDA4D2;
+  --accent-deep: #DB4D99;
   --shadow: 0 24px 70px rgba(0, 0, 0, .25);
   --content: 1160px;
 }
@@ -25,9 +25,9 @@
   --muted: #53657e;
   --subtle: #7789a2;
   --border: rgba(47, 78, 119, .16);
-  --accent: #356db6;
-  --accent-bright: #245b9e;
-  --accent-deep: #194c89;
+  --accent: #D94691;
+  --accent-bright: #BE185D;
+  --accent-deep: #9D174D;
   --shadow: 0 22px 60px rgba(34, 57, 88, .09);
 }
 * { box-sizing: border-box; }
