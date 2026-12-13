@@ -1,40 +1,35 @@
 # Taimiya Tahsin — Portfolio
 
-Personal portfolio website for **Taimiya Tahsin**, a Computer Science and Engineering student from Bangladesh interested in Artificial Intelligence, Machine Learning, research, and cybersecurity.
+Personal portfolio featuring selected Android and web projects.
 
 ## Live website
 
-- **GitHub Pages:** https://taimiyatahsin.github.io/
-- **Cloudflare Pages:** https://taimiyatahsin-portfolio.pages.dev/
+https://taimiyatahsin.github.io/
 
 ## Built with
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - Vanilla JavaScript
 
 ## Features
 
 - Responsive layout for desktop and mobile
-- Light and dark theme toggle
-- System theme preference with locally saved selection
-- Animated introduction with reduced-motion support
-- About, skills, interests, and contact sections
-- Social profile links and accessible navigation
+- Accessible navigation and theme toggle
+- Lightweight styling with reduced-motion support
+- Selected projects and professional contact links
 
 ## Connect
 
 - GitHub: https://github.com/taimiyatahsin
+- LinkedIn: https://www.linkedin.com/in/taimiyatahsin/
+- ORCID: https://orcid.org/0009-0007-9107-0176
 - CodePen: https://codepen.io/taimiyatahsin
 - Bluesky: https://bsky.app/profile/taimiyatahsin.bsky.social
-- Tumblr: https://www.tumblr.com/mewmelody
-- Reddit: https://www.reddit.com/user/Mew_Melody/
 - Email: taimiyatahsin1@gmail.com
 
 ## Run locally
 
 Open `index.html` in a browser. No build step or package installation is required.
-
----
 
 © Taimiya Tahsin
