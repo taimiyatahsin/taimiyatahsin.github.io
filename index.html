@@ -36,7 +36,7 @@
         "https://codepen.io/taimiyatahsin",
         "https://orcid.org/0009-0007-9107-0176",
         "https://www.tumblr.com/mewmelody",
-        "https://www.reddit.com/user/Mew_Melody/",
+        "https://www.reddit.com/user/mewmelody/",
         "https://bsky.app/profile/taimiyatahsin.bsky.social"
       ],
       "knowsAbout": [
@@ -72,7 +72,7 @@
       <div class="hero-content">
         <p class="eyebrow">DEVELOPER · BANGLADESH</p>
         <h1>Taimiya<br><span>Tahsin</span></h1>
-        <h2>Android &amp; Web Development</h2>
+        <h2 class="role-line"><span id="role-text" aria-label="Android and web development">Android Development</span><span class="typing-cursor" aria-hidden="true"></span></h2>
         <p class="hero-text">I build practical digital products with a focus on useful functionality, clean interfaces and a reliable user experience.</p>
         <div class="hero-buttons">
           <a class="btn primary" href="#projects">Explore projects</a>
@@ -178,7 +178,7 @@
         <a href="https://codepen.io/taimiyatahsin" target="_blank" rel="noopener noreferrer">CodePen <span aria-hidden="true">↗</span></a>
         <a href="https://bsky.app/profile/taimiyatahsin.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a>
         <a href="https://www.tumblr.com/mewmelody" target="_blank" rel="noopener noreferrer">Tumblr <span aria-hidden="true">↗</span></a>
-        <a href="https://www.reddit.com/user/Mew_Melody/" target="_blank" rel="noopener noreferrer">Reddit <span aria-hidden="true">↗</span></a>
+        <a href="https://www.reddit.com/user/mewmelody/" target="_blank" rel="noopener noreferrer">Reddit <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -210,6 +210,34 @@
         try { localStorage.setItem("taimiya-theme", next); } catch (_) {}
         applyTheme(next);
       });
+      const role = document.getElementById("role-text");
+      const roles = ["Android Development", "Web Development", "Product Development"];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (role && !reducedMotion) {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let deleting = true;
+        const typeNext = () => {
+          role.textContent = roles[roleIndex].slice(0, charIndex);
+          let delay = deleting ? 48 : 82;
+          if (deleting) {
+            charIndex--;
+            if (charIndex <= 0) {
+              deleting = false;
+              roleIndex = (roleIndex + 1) % roles.length;
+              delay = 420;
+            }
+          } else {
+            charIndex++;
+            if (charIndex > roles[roleIndex].length) {
+              deleting = true;
+              delay = 1900;
+            }
+          }
+          window.setTimeout(typeNext, delay);
+        };
+        window.setTimeout(typeNext, 1900);
+      }
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
