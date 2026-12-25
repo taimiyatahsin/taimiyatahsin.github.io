@@ -763,5 +763,89 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
   }
 })();
 </script>
+
+<script>
+/* Dynamic visitor personalisation for Taimiya Tahsin portfolio
+   Examples:
+     ?name=Rupom
+     ?name=Ayesha%20Rahman
+     ?to=Rahim
+   If no name is in the link, a small "Add your name" chip lets the
+   visitor type it once. It is saved only in their own browser. */
+(function () {
+  "use strict";
+  var KEY = "taimiya-visitor-name";
+
+  function cleanName(raw) {
+    if (!raw) return "";
+    var name = String(raw).replace(/\s+/g, " ").trim().slice(0, 40);
+    // Keep letters (incl. Bangla), spaces, hyphen and apostrophe only.
+    name = name.replace(/[^\p{L}\p{M} .'-]/gu, "").trim();
+    return name;
+  }
+  function greetingWord() {
+    var h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 18) return "Good afternoon";
+    return "Good evening";
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var fromLink = cleanName(params.get("name") || params.get("to") || params.get("visitor"));
+  var saved = "";
+  try {
+    if (fromLink) localStorage.setItem(KEY, fromLink);
+    saved = cleanName(localStorage.getItem(KEY));
+  } catch (e) { /* private mode: link name still works */ }
+  var name = fromLink || saved;
+
+  function render() {
+    if (document.getElementById("visitor-greeting")) return;
+    var h1 = document.querySelector("h1");
+    if (!h1 || !h1.parentNode) return;
+
+    var bar = document.createElement("div");
+    bar.id = "visitor-greeting";
+    bar.setAttribute("role", "status");
+    bar.style.cssText = [
+      "display:inline-flex", "align-items:center", "gap:8px",
+      "margin:0 0 18px", "padding:7px 14px", "border-radius:999px",
+      "border:1px solid rgba(242,193,210,.45)",
+      "background:rgba(242,193,210,.10)",
+      "color:inherit", "font:500 14px/1.4 system-ui,sans-serif",
+      "letter-spacing:.01em"
+    ].join(";");
+
+    var text = document.createElement("span");
+    // textContent only: a name from a link can never inject HTML/script.
+    text.textContent = name
+      ? greetingWord() + ", " + name + " — welcome to my portfolio."
+      : "Hi there — make this page yours.";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = name ? "Change" : "Add your name";
+    btn.style.cssText = "border:0;background:none;padding:0;cursor:pointer;" +
+      "font:600 13px system-ui,sans-serif;color:#c96f8e;text-decoration:underline";
+    btn.addEventListener("click", function () {
+      var entered = cleanName(window.prompt("Your name?", name || ""));
+      if (!entered) return;
+      name = entered;
+      try { localStorage.setItem(KEY, name); } catch (e) {}
+      text.textContent = greetingWord() + ", " + name + " — welcome to my portfolio.";
+      btn.textContent = "Change";
+    });
+
+    bar.appendChild(text);
+    bar.appendChild(btn);
+    h1.parentNode.insertBefore(bar, h1);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else { render(); }
+})();
+
+</script>
 </body>
 </html>
