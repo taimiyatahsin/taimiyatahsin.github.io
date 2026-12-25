@@ -819,7 +819,7 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
     var text = document.createElement("span");
     // textContent only: a name from a link can never inject HTML/script.
     text.textContent = name
-      ? greetingWord() + ", " + name + " — welcome to my portfolio."
+      ? "Hi, " + name + " — welcome to my portfolio."
       : "Hi there — make this page yours.";
 
     var btn = document.createElement("button");
@@ -832,7 +832,7 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
       if (!entered) return;
       name = entered;
       try { localStorage.setItem(KEY, name); } catch (e) {}
-      text.textContent = greetingWord() + ", " + name + " — welcome to my portfolio.";
+      text.textContent = "Hi, " + name + " — welcome to my portfolio.";
       btn.textContent = "Change";
     });
 
