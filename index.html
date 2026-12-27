@@ -432,6 +432,16 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
         <article class="project">
           <div class="idx" aria-hidden="true">06</div>
           <div>
+            <p class="type">Developer Tool · 2026</p>
+            <h3>README Studio</h3>
+            <p>Build a beautiful GitHub profile README in minutes, with templates, skills, projects and social links.</p>
+            <p class="detail"><b>Features:</b> four templates, live preview, one-click Markdown copy and README download. HTML · CSS · JavaScript · GitHub Pages</p>
+          </div>
+          <a class="go" href="https://taimiyatahsin.github.io/readme-studio/" target="_blank" rel="noopener noreferrer">Explore project ↗</a>
+        </article>
+        <article class="project">
+          <div class="idx" aria-hidden="true">07</div>
+          <div>
             <p class="type">Coursework · 2026</p>
             <h3>C Programming Practice</h3>
             <p>Structured Programming Language (SPL) exercises: beginner-to-intermediate C programming covering loops, functions, control flow and algorithmic problem solving.</p>
@@ -440,7 +450,7 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
           <a class="go" href="https://github.com/taimiyatahsin" target="_blank" rel="noopener noreferrer">View source ↗</a>
         </article>
         <article class="project">
-          <div class="idx" aria-hidden="true">07</div>
+          <div class="idx" aria-hidden="true">08</div>
           <div>
             <p class="type">Study Resource · 2026</p>
             <h3>Problem Solving Notes</h3>
@@ -819,8 +829,8 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
     var text = document.createElement("span");
     // textContent only: a name from a link can never inject HTML/script.
     text.textContent = name
-      ? "Hi, " + name + " — welcome to my portfolio."
-      : "Hi, stranger — welcome to my portfolio.";
+      ? greetingWord() + ", " + name + " — welcome to my portfolio."
+      : "Hi there — make this page yours.";
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -832,7 +842,7 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
       if (!entered) return;
       name = entered;
       try { localStorage.setItem(KEY, name); } catch (e) {}
-      text.textContent = "Hi, " + name + " — welcome to my portfolio.";
+      text.textContent = greetingWord() + ", " + name + " — welcome to my portfolio.";
       btn.textContent = "Change";
     });
 
