@@ -780,11 +780,13 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
      ?name=Rupom
      ?name=Ayesha%20Rahman
      ?to=Rahim
+   A name in the link is shown for that visit only and is never saved.
    If no name is in the link, a small "Add your name" chip lets the
-   visitor type it once. It is saved only in their own browser. */
+   visitor type it once; only that typed name is saved, in their own
+   browser, and clearing it brings back the stranger greeting. */
 (function () {
   "use strict";
-  var KEY = "taimiya-visitor-name";
+  var KEY = "taimiya-visitor-name-v2";
 
   function cleanName(raw) {
     if (!raw) return "";
@@ -804,7 +806,10 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
   var fromLink = cleanName(params.get("name") || params.get("to") || params.get("visitor"));
   var saved = "";
   try {
-    if (fromLink) localStorage.setItem(KEY, fromLink);
+    // A name in a shared or test link is shown for this visit only and is
+    // never saved, so opening ?name=Rahim cannot stick in this browser.
+    // The old key is cleared so a name saved by that earlier version goes too.
+    localStorage.removeItem("taimiya-visitor-name");
     saved = cleanName(localStorage.getItem(KEY));
   } catch (e) { /* private mode: link name still works */ }
   var name = fromLink || saved;
@@ -838,12 +843,17 @@ body.paused .focusable{opacity:1;filter:none;transform:none;transition:none}
     btn.style.cssText = "border:0;background:none;padding:0;cursor:pointer;" +
       "font:600 13px system-ui,sans-serif;color:#c96f8e;text-decoration:underline";
     btn.addEventListener("click", function () {
-      var entered = cleanName(window.prompt("Your name?", name || ""));
-      if (!entered) return;
-      name = entered;
-      try { localStorage.setItem(KEY, name); } catch (e) {}
-      text.textContent = greetingWord() + ", " + name + " — welcome to my portfolio.";
-      btn.textContent = "Change";
+      var raw = window.prompt("Your name? Leave empty to clear it.", name || "");
+      if (raw === null) return; // Cancel keeps the current greeting.
+      name = cleanName(raw);
+      try {
+        if (name) localStorage.setItem(KEY, name);
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+      text.textContent = name
+        ? greetingWord() + ", " + name + " — welcome to my portfolio."
+        : "Hi there — make this page yours.";
+      btn.textContent = name ? "Change" : "Add your name";
     });
 
     bar.appendChild(text);
