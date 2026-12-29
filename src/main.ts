@@ -96,19 +96,14 @@ document.addEventListener("keydown", (e) => {
 const clock = (timeZone?: string) =>
   new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const home = clock("Asia/Dhaka");
-const you = clock();
+const utc = clock("UTC");
 const tick = () => {
   const now = new Date();
   $("clock-home").textContent = home.format(now);
-  $("clock-you").textContent = you.format(now);
+  $("clock-utc").textContent = utc.format(now);
 };
 tick();
 setInterval(tick, 1000);
-
-// Bangladesh is UTC+6 all year.
-const gap = 6 + new Date().getTimezoneOffset() / 60;
-$("clock-gap").textContent =
-  gap === 0 ? "The same time as Barishal" : `${Math.abs(gap)} h ${gap > 0 ? "behind" : "ahead of"} Barishal`;
 
 /* ------------------------------------------------------------- copy email */
 
