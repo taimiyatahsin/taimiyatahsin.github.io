@@ -8,16 +8,16 @@ https://taimiyatahsin.github.io/
 
 ## Built with
 
-- HTML
-- CSS
-- Vanilla JavaScript
+- HTML, CSS and TypeScript, with no framework
+- three.js for the room the projects hang in
+- Vite for the build
 
 ## Features
 
-- Responsive layout for desktop and mobile
-- Accessible navigation and theme toggle
-- Lightweight styling with reduced-motion support
-- Selected projects and professional contact links
+- Pinned project frames with a camera that pulls focus as you scroll
+- A complete still version: the Pause button, reduced-motion settings, no JavaScript, no WebGL, or `?still` in the URL
+- Responsive layout, keyboard menu (Ctrl/Cmd K) and accessible navigation
+- Optional visitor greeting: `?name=Rupom` greets for that visit only and is never saved
 
 ## Connect
 
@@ -30,6 +30,18 @@ https://taimiyatahsin.github.io/
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or package installation is required.
+```
+npm install
+npm run dev
+```
+
+## Publish
+
+GitHub Pages serves the root of `main`. `npm run build` writes `index.html`, `assets/` and `images/` there, so run it and commit the result with your change. Edit `src/` and `public/`, never those three.
+
+- Text and projects: `src/index.html`
+- Styles: `src/styles/`
+- Camera and planes: `src/world/`, adapted from [rupom.dev](https://rupom.dev)
+- Pictures: `npm run capture` takes them again from the live projects (needs Google Chrome)
 
 © Taimiya Tahsin
